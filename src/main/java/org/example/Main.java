@@ -18,6 +18,7 @@ public class Main {
         System.out.println("=== Sistema de Clientes e Cartões ===");
         System.out.println("1 - Cadastrar Cliente");
         System.out.println("2 - Solicitar Cartão");
+        System.out.println("3 - Registrar Compra (Transação)");
         System.out.print("Escolha uma opção: ");
         int opcao = scanner.nextInt();
         scanner.nextLine(); // consumir quebra de linha
@@ -70,6 +71,31 @@ public class Main {
                     e.printStackTrace();
                 }
                 break;
+
+            case 3:
+                System.out.println("=== Registrar Compra ===");
+
+                System.out.print("Digite o número do cartão: ");
+                int numeroCartao = scanner.nextInt();
+                scanner.nextLine();
+
+                System.out.print("Digite o valor da compra: ");
+                double valor = scanner.nextDouble();
+                scanner.nextLine();
+                System.out.print("Digite a descrição da compra: ");
+                String descricao = scanner.nextLine();
+
+                try {
+                    // Aqui chamamos o método do BO que fará toda a validação e registro
+                    transacaoBO.registrarCompra(numeroCartao, valor, descricao);
+                    System.out.println("Compra registrada com sucesso!");
+                } catch (RegraNegocioException e) {
+                    System.out.println("Erro de regra de negócio: " + e.getMessage());
+                } catch (Exception e) {
+                    e.printStackTrace();
+                }
+                break;
+
 
             default:
                 System.out.println("Opção inválida!");

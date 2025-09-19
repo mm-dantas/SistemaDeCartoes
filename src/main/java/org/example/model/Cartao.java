@@ -16,6 +16,8 @@ public class Cartao {
         this.clienteId = clienteId;
     }
 
+    public Cartao() {}
+
     public int getId() {
         return id;
     }
